@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comprar y Vender Libros de Segunda Mano en Valladolid | La Libre: libros &amp; libros</title>
+  <meta name="description" content="Librería de libros de segunda mano, usados y de ocasión en Valladolid. Compramos y vendemos libros de viejo, colecciones y bibliotecas enteras. Más de 15 años. Nos desplazamos a cualquier punto de España." />
+  <meta name="keywords" content="libros segunda mano Valladolid, comprar libros Valladolid, vender libros Valladolid, librería de viejo Valladolid, libros de ocasión Valladolid, librería segunda mano, compra venta libros usados, librería de segunda mano, libros baratos Valladolid" />
+  <meta property="og:title" content="Librería de segunda mano en Valladolid | La Libre: libros &amp; libros" />
+  <meta property="og:description" content="Compramos y vendemos libros de segunda mano, usados y de ocasión en Valladolid. Más de 15 años de experiencia. Nos desplazamos a cualquier punto de España." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lalibre-valladolid.surge.sh" />
+  <link rel="canonical" href="https://lalibre-valladolid.surge.sh" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BookStore",
+    "name": "La Libre: libros & libros",
+    "alternateName": "Libros y Libros Valladolid",
+    "description": "Librería de libros de segunda mano, usados y de ocasión en Valladolid. Compramos y vendemos libros de viejo, colecciones y bibliotecas enteras. Más de 15 años. Nos desplazamos a cualquier punto de España.",
+    "url": "https://lalibre-valladolid.surge.sh",
+    "telephone": "+34983516794",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Calle Ruiz Hernández 9",
+      "addressLocality": "Valladolid",
+      "addressRegion": "Castilla y León",
+      "postalCode": "47010",
+      "addressCountry": "ES"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 41.6521,
+      "longitude": -4.7286
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+        "opens": "10:00",
+        "closes": "20:00"
+      }
+    ],
+    "priceRange": "€",
+    "keywords": "libros segunda mano, libros de viejo, libros de ocasión, librería segunda mano Valladolid, compra venta libros usados",
+    "areaServed": {
+      "@type": "Country",
+      "name": "España"
+    },
+    "sameAs": [
+      "https://www.facebook.com/librosylibrosenvalladolid",
+      "https://www.instagram.com/librosylibrosva/",
+      "https://x.com/librosylibrosva"
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --verde:    #2d6a4f;
+      --verde-c:  #40916c;
+      --verde-l:  #d8f3dc;
+      --crema:    #fdf8f0;
+      --crema-d:  #f5ede0;
+      --marron:   #4a2c17;
+      --marron-c: #7c4a2d;
+      --texto:    #1c1c1c;
+      --gris:     #6b7280;
+      --gris-l:   #f3f4f6;
+      --wa:       #25d366;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--crema);
+      color: var(--texto);
+      overflow-x: hidden;
+    }
+
+    /* ─── NOISE TEXTURE ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: .4;
+    }
+
+    /* ─── NAVBAR ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 50;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(253,248,240,.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,.06);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--marron);
+      text-decoration: none;
+    }
+
+    .nav-logo span { color: var(--verde); }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: var(--wa);
+      color: #fff;
+      font-size: .85rem;
+      font-weight: 600;
+      padding: .55rem 1.2rem;
+      border-radius: 99px;
+      text-decoration: none;
+      transition: transform .15s, box-shadow .15s;
+      box-shadow: 0 4px 15px rgba(37,211,102,.3);
+    }
+    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(37,211,102,.4); }
+    .nav-cta svg  { width: 16px; height: 16px; }
+
+    .nav-blog {
+      display: inline-flex;
+      align-items: center;
+      background: #1a73e8;
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 700;
+      padding: .5rem 1.1rem;
+      border-radius: 4px;
+      text-decoration: none;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      transition: background .15s;
+    }
+    .nav-blog:hover { background: #1558b0; }
+
+    .nav-right { display: flex; align-items: center; gap: .75rem; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7rem 1.5rem 4rem;
+      position: relative;
+    }
+
+    /* Decorative blobs */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+    }
+    .blob-1 {
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(64,145,108,.15), transparent 70%);
+      top: -100px; right: -150px;
+    }
+    .blob-2 {
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(92,61,46,.1), transparent 70%);
+      bottom: 0; left: -100px;
+    }
+
+    .hero-inner {
+      max-width: 680px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Book stack SVG decoration */
+    .book-deco {
+      margin-bottom: 1.8rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      background: var(--verde-l);
+      color: var(--verde);
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: .4rem 1rem;
+      border-radius: 99px;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(45,106,79,.15);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 9vw, 6rem);
+      line-height: 1.05;
+      color: var(--marron);
+      margin-bottom: .6rem;
+    }
+
+    h1 em {
+      color: var(--verde);
+      font-style: italic;
+    }
+
+    .hero-sub {
+      font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+      color: var(--gris);
+      line-height: 1.6;
+      margin-bottom: 2.5rem;
+      max-width: 480px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-sub strong { color: var(--marron-c); font-weight: 600; }
+
+    /* ─── CTA GROUP ─── */
+    .cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .75rem;
+      margin-bottom: 3rem;
+    }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: .8rem;
+      background: var(--wa);
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 700;
+      padding: 1.1rem 2.4rem;
+      border-radius: 99px;
+      text-decoration: none;
+      box-shadow: 0 10px 35px rgba(37,211,102,.4);
+      transition: transform .18s, box-shadow .18s;
+      letter-spacing: .01em;
+    }
+    .btn-wa:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 16px 45px rgba(37,211,102,.5); }
+    .btn-wa svg { width: 28px; height: 28px; flex-shrink: 0; }
+
+    .cta-note {
+      font-size: .82rem;
+      color: var(--gris);
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+    }
+
+    /* ─── TRUST PILLS ─── */
+    .trust-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      justify-content: center;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      background: #fff;
+      border: 1px solid rgba(0,0,0,.08);
+      border-radius: 99px;
+      padding: .4rem .9rem;
+      font-size: .8rem;
+      color: var(--gris);
+      box-shadow: 0 1px 4px rgba(0,0,0,.05);
+    }
+
+    /* ─── SECTION COMMON ─── */
+    section { position: relative; z-index: 1; }
+
+    .section-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 5rem 1.5rem;
+    }
+
+    .section-label {
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--verde);
+      margin-bottom: .75rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      color: var(--marron);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      color: var(--gris);
+      font-size: 1rem;
+      line-height: 1.7;
+      max-width: 520px;
+      margin-bottom: 3rem;
+    }
+
+    /* ─── HOW IT WORKS ─── */
+    .steps-section { background: var(--crema-d); }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .step {
+      background: #fff;
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      position: relative;
+      box-shadow: 0 2px 16px rgba(0,0,0,.06);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .step:hover { transform: translateY(-4px); box-shadow: 0 8px 30px rgba(0,0,0,.1); }
+
+    .step-num {
+      width: 36px; height: 36px;
+      background: var(--verde-l);
+      color: var(--verde);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+      font-size: .9rem;
+      margin-bottom: 1rem;
+    }
+
+    .step-icon { font-size: 2rem; margin-bottom: .75rem; }
+
+    .step h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--marron);
+      margin-bottom: .5rem;
+    }
+
+    .step p { font-size: .88rem; color: var(--gris); line-height: 1.6; }
+
+    /* ─── QUÉ COMPRAMOS ─── */
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1rem;
+    }
+
+    .cat {
+      background: #fff;
+      border: 1px solid rgba(0,0,0,.07);
+      border-radius: 14px;
+      padding: 1.2rem 1rem;
+      text-align: center;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .cat:hover { border-color: var(--verde-c); box-shadow: 0 4px 20px rgba(45,106,79,.1); }
+    .cat-icon { font-size: 1.8rem; margin-bottom: .5rem; }
+    .cat-name { font-size: .85rem; font-weight: 500; color: var(--marron-c); }
+
+    /* ─── TESTIMONIAL ─── */
+    .testimonials-section { background: var(--verde); }
+    .testimonials-section .section-label { color: var(--verde-l); }
+    .testimonials-section .section-title { color: #fff; }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .testi {
+      background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.15);
+      border-radius: 16px;
+      padding: 1.5rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .testi-stars { color: #fbbf24; font-size: 1rem; margin-bottom: .75rem; }
+
+    .testi-text {
+      color: rgba(255,255,255,.9);
+      font-size: .9rem;
+      line-height: 1.6;
+      font-style: italic;
+      margin-bottom: 1rem;
+    }
+
+    .testi-author {
+      font-size: .8rem;
+      color: rgba(255,255,255,.6);
+      font-weight: 500;
+    }
+
+    /* ─── FINAL CTA ─── */
+    .final-cta {
+      text-align: center;
+      padding: 5rem 1.5rem;
+      background: var(--crema);
+    }
+
+    .final-cta .section-title { margin-bottom: .75rem; }
+    .final-cta .section-desc  { margin: 0 auto 2.5rem; text-align: center; }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--marron);
+      color: rgba(255,255,255,.6);
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: .82rem;
+    }
+    footer strong { color: #fff; }
+    footer a { color: rgba(255,255,255,.7); text-decoration: none; }
+    footer a:hover { color: #fff; }
+
+    /* ─── STORE CARD ─── */
+    .store-card {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: #fff;
+      border: 1px solid rgba(45,106,79,.2);
+      border-radius: 14px;
+      padding: 1rem 1.4rem;
+      margin-top: 2rem;
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 2px 12px rgba(0,0,0,.06);
+      text-align: left;
+    }
+
+    .store-icon { font-size: 1.8rem; flex-shrink: 0; }
+
+    .store-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: .15rem;
+    }
+
+    .store-info strong {
+      font-size: .9rem;
+      color: var(--marron);
+    }
+
+    .store-info span {
+      font-size: .82rem;
+      color: var(--gris);
+    }
+
+    .store-map {
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--verde);
+      text-decoration: none;
+      white-space: nowrap;
+      border: 1px solid var(--verde-c);
+      padding: .4rem .8rem;
+      border-radius: 99px;
+      transition: background .15s, color .15s;
+    }
+
+    .store-map:hover {
+      background: var(--verde);
+      color: #fff;
+    }
+
+    /* ─── FLOATING WA ─── */
+    .float-wa {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--wa);
+      color: #fff;
+      width: 62px; height: 62px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 24px rgba(37,211,102,.55);
+      z-index: 100;
+      text-decoration: none;
+      transition: transform .18s, box-shadow .18s;
+      animation: pulse 2.5s infinite;
+    }
+    .float-wa:hover { transform: scale(1.1); animation: none; box-shadow: 0 10px 32px rgba(37,211,102,.65); }
+    .float-wa svg { width: 30px; height: 30px; }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 6px 24px rgba(37,211,102,.55); }
+      50%       { box-shadow: 0 6px 32px rgba(37,211,102,.8), 0 0 0 8px rgba(37,211,102,.12); }
+    }
+
+    /* ─── ANIMATIONS ─── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 480px) {
+      .nav-logo { font-size: 1rem; }
+      .btn-wa   { font-size: 1rem; padding: 1rem 1.8rem; }
+      .nav-cta  { font-size: .78rem; padding: .45rem .9rem; white-space: nowrap; }
+      nav { padding: .75rem 1rem; gap: .5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="/"><span>La</span> Libre <small style="font-size:.7em;font-style:italic;color:var(--marron-c)">libros &amp; libros</small></a>
+  <div class="nav-right">
+  <a class="nav-blog" href="/blog/">BLOG</a>
+  <a class="nav-cta" href="https://wa.me/34634204126?text=Hola%2C%20me%20gustar%C3%ADa%20vender%20mis%20libros" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    WhatsApp
+  </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <div class="hero-inner">
+    <!-- Book stack illustration -->
+    <div class="book-deco">
+      <svg width="90" height="70" viewBox="0 0 90 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Book 1 (left, leaning) -->
+        <rect x="5" y="20" width="18" height="46" rx="2" fill="#40916c" transform="rotate(-8 5 20)"/>
+        <rect x="7" y="22" width="3" height="42" rx="1" fill="rgba(255,255,255,.2)" transform="rotate(-8 5 20)"/>
+        <!-- Book 2 (center, tall) -->
+        <rect x="30" y="10" width="20" height="56" rx="2" fill="#2d6a4f"/>
+        <rect x="32" y="12" width="4" height="52" rx="1" fill="rgba(255,255,255,.15)"/>
+        <!-- Book 3 (right) -->
+        <rect x="54" y="18" width="16" height="48" rx="2" fill="#7c4a2d"/>
+        <rect x="56" y="20" width="3" height="44" rx="1" fill="rgba(255,255,255,.15)"/>
+        <!-- Book 4 (far right, small) -->
+        <rect x="73" y="28" width="13" height="38" rx="2" fill="#40916c" opacity=".7"/>
+        <!-- Shadow -->
+        <ellipse cx="45" cy="68" rx="38" ry="4" fill="rgba(0,0,0,.08)"/>
+      </svg>
+    </div>
+
+    <div class="badge">📍 Valladolid · Más de 15 años comprando libros</div>
+
+    <h1>Tus libros<br/>merecen una<br/><em>segunda vida</em></h1>
+
+    <p class="hero-sub">
+      ¿Tienes libros de segunda mano, usados o de ocasión acumulando polvo? En <strong>La Libre</strong> los compramos.
+      Librería de viejo en Valladolid. Rápido, justo y sin complicaciones.
+    </p>
+
+    <div class="cta-group">
+      <a class="btn-wa" href="https://wa.me/34634204126?text=Hola%2C%20me%20gustar%C3%ADa%20vender%20mis%20libros" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Escríbenos
+      </a>
+      <p class="cta-note">✓ Respondemos en minutos &nbsp;·&nbsp; Sin compromiso</p>
+    </div>
+
+    <div class="trust-pills">
+      <span class="pill">⚡ Oferta en el día</span>
+      <span class="pill">📦 Recogida a domicilio</span>
+      <span class="pill">💶 Pago inmediato</span>
+      <span class="pill">🤝 Más de 15 años</span>
+      <span class="pill">🏪 Tienda física en Valladolid</span>
+    </div>
+
+    <!-- TIENDA FÍSICA -->
+    <div class="store-card fade-up">
+      <div class="store-icon">🏪</div>
+      <div class="store-info">
+        <strong>Visítanos en tienda</strong>
+        <span>C/ Ruiz Hernández 9, Valladolid</span>
+        <span>📞 <a href="tel:+34983516794" style="color:var(--verde);text-decoration:none">983 51 67 94</a> (horario comercial)</span>
+      </div>
+      <a href="https://www.google.com/maps/search/?api=1&query=Libros+y+Libros+Calle+Ruiz+Hernandez+9+Valladolid" target="_blank" rel="noopener" class="store-map">
+        Ver en mapa →
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CÓMO FUNCIONA -->
+<section class="steps-section">
+  <div class="section-inner">
+    <p class="section-label fade-up">Así de sencillo</p>
+    <h2 class="section-title fade-up">3 pasos y listo</h2>
+    <p class="section-desc fade-up">Sin visitas innecesarias, sin esperas. El proceso más sencillo para darle salida a tu biblioteca.</p>
+
+    <div class="steps">
+      <div class="step fade-up">
+        <div class="step-num">1</div>
+        <div class="step-icon">📸</div>
+        <h3>Mándanos fotos</h3>
+        <p>Fotografía los lomos o las portadas y envíalas por WhatsApp. Cuantos más, mejor.</p>
+      </div>
+      <div class="step fade-up" style="transition-delay:.1s">
+        <div class="step-num">2</div>
+        <div class="step-icon">💬</div>
+        <h3>Recibe tu oferta</h3>
+        <p>Valoramos tu biblioteca y te hacemos una propuesta justa. Hoy mismo.</p>
+      </div>
+      <div class="step fade-up" style="transition-delay:.2s">
+        <div class="step-num">3</div>
+        <div class="step-icon">🤝</div>
+        <h3>Acordamos entrega</h3>
+        <p>Pasamos a recoger a domicilio o te acercas a la librería. Cobrás al momento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUÉ COMPRAMOS -->
+<section>
+  <div class="section-inner">
+    <p class="section-label fade-up">Sin sorpresas</p>
+    <h2 class="section-title fade-up">¿Qué tipo de libros compramos?</h2>
+    <p class="section-desc fade-up">Compramos libros de segunda mano, usados, de viejo y de ocasión. Desde una caja suelta hasta una biblioteca completa. Si tienes dudas, escríbenos y miramos juntos.</p>
+
+    <div class="categories">
+      <div class="cat fade-up"><div class="cat-icon">📖</div><div class="cat-name">Literatura</div></div>
+      <div class="cat fade-up"><div class="cat-icon">🔬</div><div class="cat-name">Ciencia</div></div>
+      <div class="cat fade-up"><div class="cat-icon">🏛️</div><div class="cat-name">Historia</div></div>
+      <div class="cat fade-up"><div class="cat-icon">🎨</div><div class="cat-name">Arte & fotografía</div></div>
+      <div class="cat fade-up"><div class="cat-icon">🧠</div><div class="cat-name">Filosofía</div></div>
+      <div class="cat fade-up"><div class="cat-icon">🌍</div><div class="cat-name">Viajes & geografía</div></div>
+      <div class="cat fade-up"><div class="cat-icon">🎭</div><div class="cat-name">Teatro & poesía</div></div>
+      <div class="cat fade-up"><div class="cat-icon">💼</div><div class="cat-name">Economía</div></div>
+      <div class="cat fade-up"><div class="cat-icon">⚗️</div><div class="cat-name">Medicina & salud</div></div>
+      <div class="cat fade-up"><div class="cat-icon">🔮</div><div class="cat-name">Esoterismo</div></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONFIANZA + COBERTURA -->
+<section class="testimonials-section">
+  <div class="section-inner">
+    <p class="section-label fade-up">Por qué elegirnos</p>
+    <h2 class="section-title fade-up">Una tienda con más de 15 años<br/>en Valladolid</h2>
+
+    <div class="testimonials" style="margin-top:2.5rem">
+      <div class="testi fade-up">
+        <div style="font-size:2rem;margin-bottom:.75rem">📅</div>
+        <p class="testi-text">Llevamos más de 15 años comprando y vendiendo libros en Valladolid. Conocemos el mercado, valoramos con criterio y pagamos con honestidad.</p>
+      </div>
+      <div class="testi fade-up" style="transition-delay:.1s">
+        <div style="font-size:2rem;margin-bottom:.75rem">🚗</div>
+        <p class="testi-text"><strong style="color:#fff">Nos desplazamos a cualquier punto de España</strong> si el lote nos interesa. En Castilla y León, nos acercamos a partir de 100 libros.</p>
+      </div>
+      <div class="testi fade-up" style="transition-delay:.2s">
+        <div style="font-size:2rem;margin-bottom:.75rem">💬</div>
+        <p class="testi-text">Escríbenos por <a href="https://wa.me/34634204126" style="color:#fff;font-weight:700">WhatsApp</a> o llámanos al <a href="tel:+34983516794" style="color:#fff;font-weight:700">983 51 67 94</a> en horario comercial.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <p class="section-label fade-up">¿Listo?</p>
+  <h2 class="section-title fade-up">Empieza ahora.<br/>Es gratis preguntar.</h2>
+  <p class="section-desc fade-up">Mándanos una foto de tus libros y en minutos tienes respuesta. Sin compromiso, sin complicaciones.</p>
+  <a class="btn-wa fade-up" href="https://wa.me/34634204126?text=Hola%2C%20me%20gustar%C3%ADa%20vender%20mis%20libros" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    Vender mis libros
+  </a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <strong>La Libre: libros &amp; libros</strong><br/><br/>
+  📍 C/ Ruiz Hernández 9, Valladolid &nbsp;·&nbsp;
+  <a href="https://www.google.com/maps/search/?api=1&query=Libros+y+Libros+Calle+Ruiz+Hernandez+9+Valladolid" target="_blank" rel="noopener">Ver en mapa</a><br/><br/>
+  📞 <a href="tel:+34983516794">983 51 67 94</a> (horario comercial) &nbsp;·&nbsp;
+  <a href="https://wa.me/34634204126">WhatsApp</a><br/><br/>
+  Compramos bibliotecas particulares · Nos desplazamos a cualquier punto de España si el lote nos interesa<br/>
+  En Castilla y León a partir de 100 libros
+</footer>
+
+<!-- FLOATING WA -->
+<a class="float-wa" href="https://wa.me/34634204126?text=Hola%2C%20me%20gustar%C3%ADa%20vender%20mis%20libros" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  // Scroll fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
